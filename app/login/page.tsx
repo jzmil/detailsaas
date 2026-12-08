@@ -1,8 +1,18 @@
 "use client";
 
-import { FormEvent, useState } from "react";
-import { useRouter } from "next/navigation";
+import { FormEvent, Suspense, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "../../utils/supabase/client";
+
+function ConfirmError() {
+  const searchParams = useSearchParams();
+  if (searchParams.get("error") !== "confirm") return null;
+  return (
+    <p className="mb-5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+      That link didn&apos;t work. Your email may already be confirmed, so try logging in, or reset your password.
+    </p>
+  );
+}
 
 export default function LoginPage() {
   const router = useRouter();
@@ -43,6 +53,10 @@ export default function LoginPage() {
             <h1 className="text-3xl font-bold">Welcome back</h1>
             <p className="mt-2 text-sm text-slate-500">Log in to your Repeatr account.</p>
           </div>
+
+          <Suspense fallback={null}>
+            <ConfirmError />
+          </Suspense>
 
           <form onSubmit={handleLogin} className="space-y-5">
             <div>
