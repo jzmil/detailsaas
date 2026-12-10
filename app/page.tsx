@@ -1,163 +1,140 @@
 import Link from "next/link";
+import { Analytics } from "@vercel/analytics/next";
+
+const MINT = "#3DDC97";
+
+const due = [
+  { name: "Jake M.", car: "BMW 3 Series", gap: "7 weeks", tone: "amber" },
+  { name: "Sarah T.", car: "Audi A3", gap: "3 months", tone: "amber" },
+  { name: "Dan R.", car: "Range Rover", gap: "5 months", tone: "red" },
+  { name: "Priya K.", car: "Tesla Model 3", gap: "6 months", tone: "red" },
+] as const;
+
+const steps = ["Add your customers", "See who’s gone quiet", "Message them in one tap"];
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-white text-slate-950">
-      {/* Navbar */}
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6 md:px-8 animate-fade-in">
-        <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-600 text-sm font-bold text-white">R</div>
-          <span className="text-2xl font-bold">Repeatr</span>
-        </div>
-        <div className="hidden items-center gap-10 text-sm text-slate-600 md:flex">
-          <a href="#features" className="transition hover:text-slate-950">Features</a>
-          <Link href="/pricing" className="transition hover:text-slate-950">Pricing</Link>
-          <Link href="/faq" className="transition hover:text-slate-950">FAQs</Link>
-        </div>
-        <div className="flex items-center gap-4 sm:gap-6">
-          <Link href="/login" className="text-sm font-medium text-slate-700 transition hover:text-slate-950">Log in</Link>
-          <Link href="/login" className="rounded-lg bg-slate-950 px-5 py-3 text-sm font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-slate-800">Get Started</Link>
-        </div>
-      </nav>
+    <main className="min-h-screen bg-black text-[#F4F4F0]">
+      <div className="mx-auto w-full max-w-[520px] px-5 pb-12 pt-5">
+        {/* Header */}
+        <header className="flex items-center justify-between">
+          <Link href="/" className="flex items-center gap-2.5">
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-600 text-sm font-bold text-white">R</div>
+            <span className="text-2xl font-bold tracking-tight">Repeatr</span>
+          </Link>
+          <Link
+            href="/login"
+            className="rounded-xl border border-white/70 px-4 py-2 text-base font-medium transition hover:bg-white/10"
+          >
+            Sign in
+          </Link>
+        </header>
 
-      {/* Hero */}
-      <section className="relative overflow-hidden px-6 pb-24 pt-14">
-        <div className="mx-auto max-w-5xl text-center animate-fade-in-up">
-          <h1 className="mx-auto max-w-4xl text-4xl font-bold tracking-tight sm:text-5xl lg:text-7xl">
-            Built to keep your schedule full and take the busywork off your plate.
-          </h1>
-          <p className="mx-auto mt-7 max-w-2xl text-lg leading-8 text-slate-600">
-            Manage your customers, bookings and follow ups in one place so you can spend less time on admin and more time detailing.
+        {/* Tag */}
+        <span className="mt-8 inline-block rounded-full border border-white/40 bg-white/5 px-3.5 py-1.5 text-sm">
+          For car detailers &amp; valeters
+        </span>
+
+        {/* Headline */}
+        <h1 className="mt-5 text-[2.6rem] font-black leading-[1.02] tracking-[-0.03em] sm:text-5xl">
+          Your old customers are your{" "}
+          <span style={{ color: MINT }}>easiest bookings.</span>
+        </h1>
+
+        {/* Money callout */}
+        <div
+          className="mt-7 rounded-2xl border-2 bg-[#06140e] px-5 py-3.5"
+          style={{ borderColor: MINT, boxShadow: `0 0 22px ${MINT}55, inset 0 0 18px ${MINT}14` }}
+        >
+          <p className="text-5xl font-black leading-none tracking-tight" style={{ color: MINT }}>£1,200</p>
+          <p className="mt-2 text-[0.9rem] leading-snug text-zinc-400">
+            sitting in your phone — 20 lapsed customers × £60 a clean
           </p>
-          <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <Link href="/login" className="rounded-lg bg-slate-950 px-7 py-4 font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-slate-800">Get Started for Free</Link>
-            <a href="#features" className="rounded-lg border border-slate-200 bg-white px-7 py-4 font-semibold text-slate-900 transition duration-200 hover:-translate-y-0.5 hover:bg-slate-50">See how it works</a>
-          </div>
-          <p className="mt-5 text-sm text-slate-400">No credit card required · Cancel anytime</p>
         </div>
 
-        {/* Dashboard preview */}
-        <div className="mx-auto mt-16 max-w-6xl rounded-3xl border border-slate-200 bg-slate-50 p-4 shadow-2xl shadow-slate-200/70 animate-fade-in-up" style={{ animationDelay: "120ms" }}>
-          <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
-            <div className="flex items-center justify-between border-b border-slate-200 px-6 py-4">
-              <div className="flex items-center gap-3">
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-xs font-bold text-white">R</div>
-                <span className="font-bold">Repeatr</span>
-              </div>
-              <div className="hidden w-80 rounded-lg bg-slate-100 px-4 py-2 text-left text-sm text-slate-400 md:block">Search customers, bookings...</div>
-              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-100 font-semibold text-blue-700">J</div>
-            </div>
-            <div className="grid min-h-[520px] grid-cols-1 md:grid-cols-[210px_1fr]">
-              <aside className="hidden border-r border-slate-200 p-4 md:block">
-                <div className="space-y-2 text-sm">
-                  <SidebarItem text="Dashboard" active />
-                  <SidebarItem text="Calendar" />
-                  <SidebarItem text="Customers" />
-                  <SidebarItem text="Messages" />
-                  <SidebarItem text="Sales" />
-                  <SidebarItem text="AI Assistant" />
-                  <SidebarItem text="Settings" />
-                </div>
-              </aside>
-              <section className="p-6">
-                <h2 className="text-2xl font-bold">Good morning, Jack</h2>
-                <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-                  <StatCard title="Total Revenue" value="£8,420" change="↑ 12%" />
-                  <StatCard title="Bookings" value="28" change="↑ 17%" />
-                  <StatCard title="Active Customers" value="412" change="↑ 6%" />
-                  <StatCard title="Avg. Booking Value" value="£89" change="↑ 8%" />
-                </div>
-                <div className="mt-6 grid gap-5 lg:grid-cols-[1fr_1.2fr]">
-                  <div className="rounded-2xl bg-slate-950 p-7 text-white">
-                    <div className="mb-16 flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-400">✦</div>
-                    <h3 className="max-w-xs text-3xl font-bold">37 customers are overdue for a detail.</h3>
-                    <p className="mt-3 text-sm text-slate-300">That&apos;s an estimated £4,820 in potential revenue.</p>
-                    <button className="mt-7 rounded-lg bg-white px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-slate-100">View customers →</button>
-                  </div>
-                  <div className="rounded-2xl border border-slate-200 bg-white p-5">
-                    <div className="flex items-center justify-between">
-                      <h3 className="font-semibold">Recent bookings</h3>
-                      <button className="text-sm text-slate-500">View all →</button>
-                    </div>
-                    <div className="mt-4 divide-y divide-slate-100">
-                      <BookingRow name="Liam Carter" car="BMW X5" time="Today, 09:00" status="Confirmed" />
-                      <BookingRow name="Sophie Miller" car="Audi A3" time="Today, 11:00" status="Confirmed" />
-                      <BookingRow name="Daniel Brooks" car="Tesla Model 3" time="Today, 14:00" status="Confirmed" />
-                      <BookingRow name="Olivia Bennett" car="Range Rover" time="Tomorrow, 08:00" status="Pending" />
-                      <BookingRow name="James Wilson" car="Ford Focus" time="Tomorrow, 11:00" status="Confirmed" />
-                    </div>
-                  </div>
-                </div>
-              </section>
-            </div>
-          </div>
-        </div>
+        <Cta />
 
-        {/* Features */}
-        <div id="features" className="mx-auto mt-24 max-w-5xl">
-          <h2 className="text-center text-3xl font-bold sm:text-4xl">Everything you need to stay on top of your bookings</h2>
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
-            <FeatureCard icon="calendar" title="Calendar & Bookings" desc="See your week at a glance. Add, edit and manage bookings in seconds." />
-            <FeatureCard icon="customers" title="Customer List" desc="Keep every customer, vehicle and booking history in one organised place." />
-            <FeatureCard icon="messages" title="Follow Ups & Reminders" desc="Never lose a repeat customer. Send reminders and follow ups with a tap." />
-          </div>
-        </div>
+        {/* Who's due */}
+        <section className="mt-8 rounded-3xl border border-white/10 bg-[#0d0d0d] p-3 sm:p-4">
+          <h2 className="px-2 pb-3 pt-2 text-2xl font-black tracking-tight">Who’s due</h2>
+          <ul className="rounded-2xl border border-white/10 bg-black/40">
+            {due.map((c) => (
+              <li
+                key={c.name}
+                className="flex min-w-0 items-center gap-2 border-b border-white/10 px-2 py-2 last:border-b-0 sm:gap-3 sm:px-3"
+              >
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#1f4d36] text-sm font-bold">
+                  {c.name[0]}
+                </span>
+                <span className="flex min-w-0 flex-1 items-baseline gap-1 overflow-hidden whitespace-nowrap text-[0.8rem]">
+                  <span className="min-w-0 shrink-0 truncate font-bold max-[359px]:shrink">{c.name}</span>
+                  <span className="hidden min-w-0 truncate text-zinc-300 min-[360px]:inline">· {c.car}</span>
+                </span>
+                <span
+                  className={`shrink-0 rounded-full border px-1.5 py-0.5 text-[0.68rem] min-[400px]:px-2 font-medium ${
+                    c.tone === "amber"
+                      ? "border-amber-500/70 bg-amber-900/60 text-amber-100"
+                      : "border-red-500/70 bg-red-900/60 text-red-100"
+                  }`}
+                >
+                  {c.gap}
+                </span>
+                <span
+                  className="flex shrink-0 items-center gap-1 rounded-lg border-[1.5px] px-1.5 py-1 min-[400px]:px-2 text-[0.72rem] font-semibold"
+                  style={{ borderColor: MINT, color: MINT }}
+                >
+                  <WhatsAppIcon />
+                  Message
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
 
-        {/* CTA */}
-        <div className="mx-auto mt-24 max-w-5xl rounded-3xl bg-gradient-to-r from-blue-700 via-blue-600 to-sky-400 p-10 text-center text-white shadow-xl shadow-blue-200">
-          <h2 className="text-3xl font-bold sm:text-4xl">Ready to fill your schedule?</h2>
-          <p className="mx-auto mt-4 max-w-xl text-blue-100">Join Repeatr and spend less time on admin and more time detailing.</p>
-          <Link href="/login" className="mt-7 inline-flex rounded-xl bg-white px-7 py-4 font-semibold text-blue-700 transition duration-200 hover:-translate-y-0.5 hover:bg-blue-50">Get Started for Free</Link>
-        </div>
-      </section>
+        {/* Steps */}
+        <section className="mt-6 rounded-3xl border border-white/10 bg-[#0d0d0d] px-6 py-3">
+          <ol>
+            {steps.map((s, i) => (
+              <li key={s} className="flex items-center gap-4 border-b border-white/10 py-3.5 last:border-b-0">
+                <span
+                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-sm font-bold text-black"
+                  style={{ background: MINT }}
+                >
+                  {i + 1}
+                </span>
+                <span className="text-[1.05rem] font-medium">{s}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <Cta />
+      </div>
+      <Analytics />
     </main>
   );
 }
 
-function SidebarItem({ text, active = false }: { text: string; active?: boolean }) {
-  return <div className={`rounded-lg px-4 py-3 ${active ? "bg-slate-100 font-semibold text-slate-950" : "text-slate-500 hover:bg-slate-50"}`}>{text}</div>;
-}
-
-function StatCard({ title, value, change }: { title: string; value: string; change: string }) {
+function Cta() {
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-5">
-      <p className="text-sm text-slate-500">{title}</p>
-      <div className="mt-2 flex items-end justify-between">
-        <p className="text-2xl font-bold">{value}</p>
-        <p className="text-sm font-medium text-emerald-600">{change}</p>
-      </div>
-      <p className="mt-1 text-xs text-slate-400">vs last month</p>
+    <div className="mt-6">
+      <Link
+        href="/signup"
+        className="flex w-full items-center justify-center gap-3 rounded-full bg-[#F4F4F0] px-6 py-4 text-lg font-extrabold text-black transition hover:bg-white"
+      >
+        Start your free month <span aria-hidden>→</span>
+      </Link>
+      <p className="mt-3 text-center text-[0.8rem] text-zinc-400">
+        Free for 30 days, then £79/month. Two rebooked customers pay for it.
+      </p>
     </div>
   );
 }
 
-function BookingRow({ name, car, time, status }: { name: string; car: string; time: string; status: string }) {
-  const pending = status === "Pending";
+function WhatsAppIcon() {
   return (
-    <div className="flex items-center justify-between gap-4 py-4">
-      <div>
-        <p className="font-medium text-slate-900">{name}</p>
-        <p className="text-sm text-slate-400">{car}</p>
-      </div>
-      <div className="ml-auto hidden text-sm text-slate-500 sm:block">{time}</div>
-      <span className={`rounded-full px-3 py-1 text-xs font-medium ${pending ? "bg-orange-50 text-orange-600" : "bg-emerald-50 text-emerald-600"}`}>{status}</span>
-    </div>
-  );
-}
-
-function FeatureCard({ icon, title, desc }: { icon: string; title: string; desc: string }) {
-  const icons: Record<string, React.ReactNode> = {
-    calendar: <><rect x="3" y="4" width="18" height="17" rx="2" /><path d="M3 9h18M8 2v4M16 2v4" /></>,
-    customers: <><circle cx="9" cy="8" r="3.2" /><path d="M3 20a6 6 0 0 1 12 0" /><circle cx="17" cy="9" r="2.5" /><path d="M16 14.5a5 5 0 0 1 5 5.5" /></>,
-    messages: <><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></>,
-  };
-  return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-7 transition duration-300 hover:-translate-y-1 hover:shadow-lg">
-      <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">
-        <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">{icons[icon]}</svg>
-      </div>
-      <h3 className="mt-5 text-lg font-bold">{title}</h3>
-      <p className="mt-2 text-sm leading-6 text-slate-600">{desc}</p>
-    </div>
+    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden>
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.69 8.24-8.23 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z" />
+    </svg>
   );
 }
